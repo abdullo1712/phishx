@@ -1,0 +1,64 @@
+{% load static %}
+
+<section class="footer-area">
+  <div class="container">
+    <div class="row">
+      
+      <!-- PhishX haqida -->
+      <div class="col-lg-4 col-md-6 footer-box-item">
+        <div class="footer-about footer-list">
+          <a class="footer-logo" href="{% url 'blog:index' %}">
+            <img alt="PhishX Logo" class="white-logo" src="{% static 'blog/assets/img/logo-black.png' %}" />
+          </a>
+          <p>
+            PhishX — phishing hujumlariga qarshi himoya tizimi. Biz foydalanuvchilarni zararli e-mail va web-saytlardan ogohlantiramiz.
+          </p>
+          <ul class="footer-social-icon">
+            <li><a target='_blank' href="https://t.me/asatullayevs_blog/"><i class="fab fa-telegram"></i></a></li>
+            <li><a target='_blank' href="https://github.com/asatullayev-diyorbek/"><i class="fab fa-github"></i></a></li>
+            <li><a target='_blank' href="https://www.linkedin.com/in/asatullayev0509/"><i class="fab fa-linkedin"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Aloqa -->
+      <div class="col-lg-3 col-md-6 footer-box-item">
+        <div class="footer-list">
+          <h5 class="title">Aloqa</h5>
+          <ul class="footer-contact-list">
+            <li><i class="fa fa-location-dot"></i> Farg'ona, O'zbekiston</li>
+            <li><i class="fa fa-phone"></i> <a href="tel:+998907770512">+998 90 777 0512</a></li>
+            <li><i class="fa fa-envelope"></i> <a href="mailto:asatullayevblog@gmail.com">phishx@asatullayev.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Xizmatlar -->
+      <div class="col-lg-2 col-md-6 footer-box-item">
+        <div class="footer-list">
+          <h5 class="title">Xizmatlar</h5>
+          <ul class="footer-nav-links">
+            <li><a href="#">E-mail tahlili</a></li>
+            <li><a href="#">URL tekshiruvi</a></li>
+            <li><a href="#">Real vaqt ogohlantirish</a></li>
+            <li><a href="#">Tahlil statistikalari</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Obuna bo'lish -->
+      <div class="col-lg-3 col-md-6 footer-box-item">
+        <div class="footer-list">
+          <h5 class="title">Yangiliklarga obuna</h5>
+          <div class="footer-info-newsletter">
+            <form class="newsletter-form">
+              <input type="email" class="input-newsletter" name="EMAIL" placeholder="Email manzilingiz" required>
+              <button type="submit" class="default-btn">Obuna bo'lish</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+<section class="blog-details-area section-padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-md-12">
+        <div class="blog-details-desc">
+          <div class="article-image">
+            <img alt="image" src="{{blog.get_image}}" />
+          </div>
+          <div class="article-content">
+            <div class="entry-meta">
+              <ul>
+                <li>
+                  <span> Sana: </span>
+                  <a href="#"> {{ blog.created_date|date:"d F Y" }} </a>
+                </li>
+                <li>
+                  <span> Muallif: </span>
+                  <a> {{blog.author}} </a>
+                </li>
+              </ul>
+            </div>
+            <br />
+            {{blog.content|safe}}
+          </div>
+          <div class="article-footer">
+            <div class="article-tags"></div>
+            <div class="article-share">
+              <ul class="social">
+                <li><span>Share:</span></li>
+
+                <!-- Facebook -->
+                <li>
+                  <a
+                    href="https://www.facebook.com/sharer/sharer.php?u={{ full_url }}"
+                    target="_blank"
+                  >
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                </li>
+
+                <!-- Telegram -->
+                <li>
+                  <a
+                    href="https://t.me/share/url?url={{ full_url }}&text={{ blog.title|urlencode }}"
+                    target="_blank"
+                  >
+                    <i class="fab fa-telegram-plane"></i>
+                  </a>
+                </li>
+
+                <!-- Instagram (faqat profilga olib boradi) -->
+                <li>
+                  <a
+                    href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+                    target="_blank"
+                  >
+                    <i class="fab fa-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12">
+        <aside class="widget-area" id="secondary">
+          <section class="widget widget_search">
+            <form class="search-form search-top">
+              <label>
+                <span class="screen-reader-text"> Search for: </span>
+                <input
+                  class="search-field"
+                  placeholder="Search..."
+                  type="search"
+                />
+              </label>
+              <button type="submit">
+                <i class="fas fa-search"> </i>
+              </button>
+            </form>
+          </section>
+          <section class="widget widget_cyberspace_posts_thumb">
+            <h3 class="widget-title">Popular Posts</h3>
+            {% for last_blog in last_blogs %}
+            <article class="item">
+              <a class="thumb" href="#">
+                <img alt="" src="{{last_blog.get_image}}" />
+              </a>
+              <div class="info">
+                <h4 class="title usmall">
+                  <a href="{% url 'blog:blog_detail' slug=last_blog.slug %}">
+                    {{ last_blog.title|truncatechars:30 }}
+                  </a>
+                </h4>
+                <span> {{ last_blog.created_date|date:"d F Y" }} </span>
+              </div>
+            </article>
+            {% endfor %}
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+{% load static %}
+
+<section class="blog-section pt-100 pb-70">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title">
+                    <h2>
+                        Blog &amp; Article
+                    </h2>
+                </div>
+            </div>
+            {% for blog in blogs %}
+            <div class="col-lg-4 col-md-6">
+                <div class="blog-single-item">
+                    <div class="blog-image">
+                        <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                            <img alt="image" src="{{blog.get_image}}"/>
+                        </a>
+                    </div>
+                    <div class="blog-description">
+                        <ul class="blog-list">
+                            <li>
+                                <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                                    <i class="fa fa-user-alt">
+                                    </i>
+                                    {{blog.author}}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                                    <i class="fas fa-calendar-week">
+                                    </i>
+                                    {{ blog.created_date|date:"d F Y" }}
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="blog-content">
+                            <h3>
+                                <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                                    {{blog.title|truncatechars:45}}
+                                </a>
+                            </h3>
+                            <p>
+                                {{blog.content|truncatechars_html:100|safe}}
+                            </p>
+                            <div class="blog-btn">
+                                <a class="default-btn blog-btn-one" href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                                    Continue Reading
+                                    <span>
+           </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

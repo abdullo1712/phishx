@@ -1,0 +1,101 @@
+{% load static %}
+
+<section id='services' class="services-section bg-grey pt-70 pb-100 mt-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title">
+                    <h2>Xizmatlarimiz</h2>
+                </div>
+            </div>
+
+            <!-- 1. URL tekshirish -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="URL Check Icon" src="{% static 'blog/assets/img/icons/services-icon-1.svg' %}"/>
+                    </div>
+                    <h3>URL Tekshirish</h3>
+                    <p>Havola phishing yoki zararli saytga olib boradimi? URL manzilini tahlil qilamiz va uning
+                        xavfsizlik holatini tekshiramiz.</p>
+                    <div class="services-btn-link">
+                        <a class="services-link" href="{% url 'blog:check-url' %}">Batafsil</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. WHOIS Domen Tekshiruvi -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="WHOIS Icon" src="{% static 'blog/assets/img/icons/services-icon-2.svg' %}"/>
+                    </div>
+                    <h3>WHOIS Domen Tekshiruvi</h3>
+                    <p>Domen nomi egasi, ro‘yxatga olish sanasi, amal qilish muddati va boshqa muhim ma’lumotlarni bilib
+                        oling.</p>
+                    <div class="services-btn-link">
+                        <a class="services-link" href="{% url 'blog:whois' %}">Batafsil</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Yangiliklar -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="News Icon" src="{% static 'blog/assets/img/icons/services-icon-4.svg' %}"/>
+                    </div>
+                    <h3>Kiberxavfsizlik Yangiliklari</h3>
+                    <p>So‘nggi tahdidlar, tahlillar va foydali xavfsizlik tavsiyalari bilan tanishing. Obuna bo'lishni
+                        unutmang</p>
+                    <div class="services-btn-link">
+                        <a class="services-link" href="{% url 'blog:news' %}">Batafsil</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Parol kuchi tahlili -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="Password Strength Icon"
+                             src="{% static 'blog/assets/img/icons/services-icon-6.svg' %}"/>
+                    </div>
+                    <h3>Parol Kuchini Tekshirish</h3>
+                    <p>Parolingiz qanchalik kuchli? Uni sinab ko‘ring va tavsiyalar oling.</p>
+                    <div class="services-btn-link">
+                        <a class="services-link" href="{% url 'blog:password' %}">Batafsil</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Email xabarini tahlil qilish -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="Email Check Icon" src="{% static 'blog/assets/img/icons/services-icon-3.svg' %}"/>
+                    </div>
+                    <h3>Email Xabar Tekshiruvi</h3>
+                    <p>Xat phishingga o‘xshash belgilarni o‘z ichiga oladimi? Matnni yuklang.</p>
+                    <div class="services-btn-link">
+                        <a class="services-link">Tez kunda!</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Havola qisqartirgich tekshiruvi -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single-services-item">
+                    <div class="services-icon">
+                        <img alt="Shortlink Check Icon" src="{% static 'blog/assets/img/icons/services-icon-5.svg' %}"/>
+                    </div>
+                    <h3>Qisqa Havola Tekshiruvi</h3>
+                    <p>Qisqa havolalarning asl manzilini oching va xavfsizligini bilib oling.</p>
+                    <div class="services-btn-link">
+                        <a class="services-link">Tez kunda!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,37 @@
+{% load static %}
+
+<div class="home-area">
+ <div class="d-table">
+  <div class="d-table-cell">
+   <div class="container">
+    <div class="row align-items-center">
+     <div class="col-lg-6 col-md-12">
+      <div class="main-banner-content">
+       <h1>
+        PhishX — Phishing hujumlarga qarshi ilg‘or himoya
+       </h1>
+       <p>
+        PhishX — sizning shaxsiy va korporativ ma'lumotlaringizni fishing hujumlaridan himoya qiluvchi zamonaviy xavfsizlik echimi. Ma'lumotlaringiz biz bilan xavfsiz.
+       </p>
+       <div class="banner-btn">
+        <a class="default-btn-one" href="#services">
+         Boshlash
+         <span></span>
+        </a>
+        <a class="default-btn" href="{% url 'blog:contact' %}">
+         Bog‘lanish
+         <span></span>
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="col-lg-6 col-md-12">
+      <div class="banner-image">
+       <img alt="PhishX himoya rasmi" src="{% static 'blog/assets/img/home-font.png' %}"/>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>

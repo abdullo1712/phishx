@@ -1,0 +1,49 @@
+{% load static %}
+
+<section class="tab-section home-2-tab section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 col-md-12">
+                <div class="section-title">
+                    <h2>Sohalar</h2>
+                </div>
+            </div>
+        </div>
+        <div class="tab solutions-list-tab">
+            <ul class="tabs">
+                {% for industry in industries %}
+                <li>
+                    <a href="#">
+                        <span>{{ industry.title }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="tab_content">
+                {% for industry in industries %}
+                <div class="tabs_item">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <div class="tab-solution-content">
+                                <h3>{{ industry.title }}</h3>
+                                <p>{{ industry.description1 }}</p>
+                                <ul class="tab-list">
+                                    <li><i class="fa-solid fa-check-circle"></i> {{ industry.bullet1 }}</li>
+                                    <li><i class="fa-solid fa-check-circle"></i> {{ industry.bullet2 }}</li>
+                                    <li><i class="fa-solid fa-check-circle"></i> {{ industry.bullet3 }}</li>
+                                </ul>
+                                <p>{{ industry.description2 }}</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="tab-image">
+                                <img src="{{ industry.image.url }}" alt="{{ industry.title }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

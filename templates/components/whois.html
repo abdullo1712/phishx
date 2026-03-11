@@ -1,0 +1,303 @@
+{% load custom_filters %} {% load static %}
+
+<style>
+  .whois-checker {
+    margin: 10px;
+    background-color: #fdf2f2;
+    border-radius: 20px;
+    padding: 30px;
+    width: 95%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    gap: 20px;
+  }
+
+  .score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 8px solid #4caf50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .score-circle-3 {
+    border: 8px solid #4caf50;
+    color: #4caf50;
+  }
+  .score-circle-2 {
+    border: 8px solid #f97d0a;
+    color: #f97d0a;
+  }
+  .score-circle-1 {
+    border: 8px solid #de2626;
+    color: #de2626;
+  }
+
+  .info {
+    flex: 1 1 300px;
+  }
+
+  .info h2 {
+    margin-top: 0;
+    font-size: 24px;
+    color: #444;
+  }
+
+  .info p {
+    margin: 6px 0;
+    color: #333;
+  }
+
+  .tags-block {
+    margin: 10px;
+    background-color: #fdf2f2;
+    border-radius: 20px;
+    padding: 30px;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .tags {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    background-color: #d0f0ff;
+    color: #222;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .input-checker-block {
+    margin: 10px;
+    background-color: #fdf2f2;
+    border-radius: 20px;
+    padding: 30px;
+    width: 1000px;
+    max-width: 700px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .input-checker-block form {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .input-checker-block input[type="text"] {
+    flex: 1 1 300px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    min-width: 250px;
+  }
+
+  .input-checker-block button {
+    padding: 10px 20px;
+    background-color: #4caf50;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .input-checker-block button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .input-checker-block button:hover:not(:disabled) {
+    background-color: #43a047;
+  }
+
+  .url-status {
+    display: block;
+    margin-top: 5px;
+    font-weight: bold;
+  }
+
+  .valid {
+    color: green;
+  }
+
+  .invalid {
+    color: red;
+  }
+
+  /* 🔻 Responsive design */
+  @media (max-width: 768px) {
+    .whois-checker {
+      align-items: flex-start;
+    }
+
+    .score-circle {
+      margin-bottom: 20px;
+    }
+
+    .info h2 {
+      font-size: 20px;
+    }
+
+    .input-checker-block input[type="text"],
+    .input-checker-block button {
+      width: 100%;
+    }
+
+    .tags-block {
+      padding: 20px;
+    }
+
+    .tags {
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+<style>
+  .key {
+    font-weight: bold;
+    color: #2c3e50;
+  }
+  ul,
+  ol {
+    padding-left: 20px;
+  }
+  .nested {
+    margin-left: 20px;
+    background: #fafafa;
+    padding: 10px;
+    border-left: 3px solid #3498db;
+    margin-top: 5px;
+  }
+  .section-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .result-container{
+    width: 1000px;  
+  }
+</style>
+
+<!-- Start Contact Section -->
+<div class="contact-section contact-page-form section-padding mt-5">
+  <div class="container section-container">
+    <div class="row">
+      <div class="input-checker-block">
+        <form method="post">
+          {% csrf_token %}
+          <input
+            type="text"
+            id="domainInput"
+            name="domain"
+            placeholder="example.com"
+            oninput="validateDomain()"
+          />
+          <button type="submit" id="submitBtn" disabled>Tekshir</button>
+          <span id="domainStatus" class="url-status"></span>
+        </form>
+      </div>
+    </div>
+
+    <div class="row">
+      {% if result %}
+  <div class="result-container card mt-4 p-4 shadow-sm" style="background-color: #fdf2f2; border-radius: 15px;">
+    {% if result.success %}
+      <h4 class="mb-3">🔍 WHOIS ma'lumotlari</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>🌐 Domen nomi:</strong> {{ result.data.domain_name }}</p>
+          <p><strong>🏢 Registrar:</strong> {{ result.data.registrar }}</p>
+          <p><strong>🔗 Referral URL:</strong> {{ result.data.referral_url|default:"Noma'lum" }}</p>
+          <p><strong>📅 Yaratilgan sana:</strong> {{ result.creation_date }}</p>
+          <p><strong>⌛ Tugash sanasi:</strong> {{ result.expiration_date }}</p>
+          <p><strong>🛠️ Yangilangan sana:</strong> {{ result.updated_date }}</p>
+          {% if result.status %}
+            <p><strong>📌 Holat: {{ result.status }}</strong></p>
+          {% else %}
+            <p><strong>📌 Holat:</strong> Ma’lumot mavjud emas</p>
+          {% endif %}
+
+        </div>
+
+        <div class="col-md-6">
+          <p><strong>🌍 Mamlakat:</strong> {{ result.data.country|default:"Noma'lum" }}</p>
+          <p><strong>🏙️ Viloyat/Shtat:</strong> {{ result.data.state|default:"Noma'lum" }}</p>
+          <p><strong>🏠 Manzil:</strong> {{ result.data.address|default:"Noma'lum" }}</p>
+          <p><strong>📮 Pochta indeksi:</strong> {{ result.data.registrant_postal_code|default:"Noma'lum" }}</p>
+          <p><strong>📧 Email:</strong> {{ result.data.emails|default:"Noma'lum" }}</p>
+          <p><strong>👤 Tashkilot:</strong> {{ result.data.org|default:"Noma'lum" }}</p>
+          <p><strong>🔐 DNSSEC:</strong> {{ result.data.dnssec|default:"Noma'lum" }}</p>
+        </div>
+      </div>
+
+      <hr>
+      <p><strong>🖥️ Name Serverlar:</strong></p>
+      <ul>
+        {% for ns in result.data.name_servers %}
+          <li>{{ ns }}</li>
+        {% empty %}
+          <li style="color: gray;">DNS ma’lumotlari mavjud emas</li>
+        {% endfor %}
+      </ul>
+
+      <p><strong>📡 WHOIS server:</strong> {{ result.data.whois_server }}</p>
+    {% else %}
+      <div class="alert alert-danger mt-3">
+        ❌ {{ result.message }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function validateDomain() {
+    const input = document.getElementById("domainInput");
+    const status = document.getElementById("domainStatus");
+    const button = document.getElementById("submitBtn");
+    const domain = input.value.trim();
+
+    // Faqat domen nomini tekshiruvchi pattern (http:// yoki https://siz)
+    const pattern = /^([a-z0-9-]+\.)+[a-z]{2,}$/i;
+
+    if (domain.length === 0) {
+      status.textContent = "";
+      status.className = "url-status";
+      button.disabled = true;
+      return;
+    }
+
+    if (pattern.test(domain)) {
+      status.textContent = "✅ To'g'ri domen nomi";
+      status.className = "url-status valid";
+      button.disabled = false;
+    } else {
+      status.textContent = "❌ Noto‘g‘ri domen formati";
+      status.className = "url-status invalid";
+      button.disabled = true;
+    }
+  }
+</script>

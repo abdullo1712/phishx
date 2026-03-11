@@ -1,0 +1,62 @@
+<section class="blog-section section-padding mt-5">
+  <div class="container">
+    <div class="row">
+      {% for blog in blogs %}
+      <div class="col-lg-4 col-md-6">
+        <div class="blog-single-item">
+          <div class="blog-image">
+            <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+              <img alt="image" src="{{ blog.get_image }}" />
+            </a>
+          </div>
+          <div class="blog-description">
+            <div class="blog-content">
+              <h3>
+                <a href="{% url 'blog:blog_detail' slug=blog.slug %}">
+                  {{blog.title|truncatechars:45}}
+                </a>
+              </h3>
+              <p>{{blog.content|truncatechars_html:100|safe}}</p>
+              <ul class="blog-list">
+                <li>
+                  <a href="#">
+                    <i class="fa fa-user-alt"> </i>
+                    Muallif: {{blog.author}}
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <i class="fas fa-calendar-week"> </i>
+                    Sana: {{ blog.created_date|date:"d F Y" }}
+                  </a>
+                </li>
+              </ul>
+              <div class="blog-btn">
+                <a
+                  class="default-btn blog-btn-one"
+                  href="{% url 'blog:blog_detail' slug=blog.slug %}"
+                >
+                  Continue Reading
+                  <span> </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="col-lg-12 col-md-12">
+        <div class="pagination-area">
+          <a class="prev page-numbers" href="#">
+            <i class="fas fa-angle-left"> </i>
+          </a>
+          <span aria-current="page" class="page-numbers current"> 1 </span>
+          <a class="next page-numbers" href="#">
+            <i class="fas fa-angle-right"> </i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

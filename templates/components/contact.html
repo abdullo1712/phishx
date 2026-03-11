@@ -1,0 +1,101 @@
+<!-- Start Contact Section -->
+<div class="contact-section contact-page-form section-padding mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title">
+                    <h2>Aloqa uchun!</h2>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="contact-information-box-1">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="single-contact-info-box">
+                                <div class="contact-info">
+                                    <h6>Manzil:</h6>
+                                    <p>Farg'ona shahar, Farg'ona</p>
+                                    <p>O'zbekiston</p>
+                                </div>
+                                <div class="contact-info-bg-icon">
+                                    <i class="pe-7s-map-marker"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="single-contact-info-box">
+                                <div class="contact-info">
+                                    <h6>Telefon:</h6>
+                                    <p>+998 90 777 05 12</p>
+                                    <p>09:00 - 20:00</p>
+                                </div>
+                                <div class="contact-info-bg-icon">
+                                    <i class="pe-7s-call"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="single-contact-info-box">
+                                <div class="contact-info">
+                                    <h6>Email:</h6>
+                                    <p>phishx@asatullayev.uz</p>
+                                    <p>asatullayevblog@gmail.com</p>
+                                </div>
+                                <div class="contact-info-bg-icon">
+                                    <i class="pe-7s-mail"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8 col-md-12">
+                <div class="contact-form contact-form-1">
+                    <p class="form-message"></p>
+                    <form action="" class="form" method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-lg-6 col-md-12">
+                                <div class="form-group">
+                                    <input class="form-control" name="name" placeholder="Ismingiz" required
+                                           type="text"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <div class="form-group">
+                                    <input class="form-control" name="email" placeholder="Email manzilingiz" required
+                                           type="email"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <div class="form-group">
+                                    <input class="form-control" name="phone" placeholder="Telefon raqamingiz" required
+                                           type="text"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <div class="form-group">
+                                    <input class="form-control" name="subject" placeholder="Mavzu" required
+                                           type="text"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12">
+                                <div class="form-group">
+                                    <textarea class="form-control" name="message" placeholder="Xabaringiz" required
+                                              rows="6"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12">
+                                <button class="default-btn" type="submit">
+                                    Xabar yuborish
+                                    <span></span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Contact Section -->
